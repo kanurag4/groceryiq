@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -o \"C:/Expenses/js/chart.umd.min.js\" \"https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js\")"
+    ]
+  }
+}

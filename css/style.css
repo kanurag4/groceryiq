@@ -1,0 +1,83 @@
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* ─── Transitions ─── */
+* { box-sizing: border-box; }
+.app-section { transition: opacity 0.2s; }
+
+/* ─── Progress bar ─── */
+#progress-bar {
+  transition: width 0.4s ease;
+  background: linear-gradient(90deg, #6366f1, #22d3ee);
+}
+
+/* ─── Dropzone pulse ─── */
+@keyframes subtle-pulse {
+  0%, 100% { border-color: #334155; }
+  50%       { border-color: #6366f1; }
+}
+#dropzone { animation: subtle-pulse 3s ease-in-out infinite; }
+#dropzone:hover { animation: none; border-color: #6366f1; }
+
+/* ─── Stat cards gradient border ─── */
+.stat-card {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid #1e293b;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #6366f1, #22d3ee);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.4;
+}
+
+/* ─── Chart containers ─── */
+.chart-box {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+
+/* ─── Table ─── */
+#receipt-table th {
+  background: #0f172a;
+  color: #64748b;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ─── Glow buttons ─── */
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 4px 15px rgba(99,102,241,0.4);
+  transition: all 0.2s;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(99,102,241,0.6); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ─── Logo gradient ─── */
+.logo-text {
+  background: linear-gradient(135deg, #6366f1 0%, #22d3ee 50%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Responsive chart grid ─── */
+@media (max-width: 768px) {
+  .chart-grid { grid-template-columns: 1fr !important; }
+}
